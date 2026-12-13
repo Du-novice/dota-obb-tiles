@@ -1,0 +1,36 @@
+# ---- 数据：不进仓库（DOTA 版权 + 体积） ----
+data/*
+!data/*.yaml
+
+# ---- 训练产物：不进仓库（二进制/中间文件） ----
+runs/*
+!runs/slide_eval/
+!runs/cloud_n/
+!runs/cloud_s/
+runs/*/weights/
+runs/*/plots/
+runs/*/*.jpg
+runs/*/*.log
+runs/**/train_batch*.jpg
+runs/**/val_batch*.jpg
+
+# ---- 权重与打包文件 ----
+*.pt
+*.onnx
+*.engine
+*.rknn
+*.tar
+*.zip
+*.cache
+
+# ---- 环境与编辑器 ----
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# ---- 大日志 ----
+*.log
+!log.md

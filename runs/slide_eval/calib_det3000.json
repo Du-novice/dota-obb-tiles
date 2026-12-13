@@ -1,0 +1,30 @@
+[
+  {
+    "mode": "whole",
+    "mAP50": 0.4568,
+    "mAP50_95": 0.3076,
+    "P": 0.6774,
+    "R": 0.4458,
+    "ap50": {
+      "plane": 0.6975,
+      "ship": 0.6041,
+      "storage tank": 0.2773,
+      "baseball diamond": 0.4973,
+      "tennis court": 0.8901,
+      "basketball court": 0.3658,
+      "ground track field": 0.3907,
+      "harbor": 0.6759,
+      "bridge": 0.146,
+      "large vehicle": 0.7829,
+      "small vehicle": 0.6049,
+      "helicopter": 0.0833,
+      "roundabout": 0.1232,
+      "soccer ball field": 0.3337,
+      "swimming pool": 0.3788
+    },
+    "n_images": 458,
+    "n_gt": 28853,
+    "n_pred": 336922,
+    "seconds": 45.7
+  }
+]

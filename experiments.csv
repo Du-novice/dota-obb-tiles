@@ -1,0 +1,16 @@
+﻿date,exp_name,model,data,imgsz,batch,epochs,seed,mAP50,mAP50_95,worst_class,run_dir,note
+2026-12-06,smoke,yolov8n,coco8,320,8,3,0,0.627,0.466,person,runs/detect/runs/smoke,冒烟测试 8张图 仅验证链路
+2026-12-06,sub10_n,yolov8n-obb,DOTAv1,640,4,10,0,0.3739,0.1916,bridge 0.061,runs/sub10_n,10ep 首次baseline; 显存溢出5.21G(物理4G) 2.51it/s; max_det=300截掉16.6%目标; bridge/roundabout/helicopter 严重漏检
+2026-12-06,conf_sweep,yolov8n-obb,DOTAv1,640,4,10,0,0.3588,0.1875,-,runs/val_conf05,仅验证不训练; conf=0.25/0.10/0.05 -> mAP50 0.3428/0.3556/0.3588 但P=0.6714 R=0.3620完全不变; 结论:调conf不能提升模型能力
+2026-12-06,sub30_det1000,yolov8n-obb,DOTAv1,640,4,30,0,0.3907,0.2060,bridge 0.070,runs/sub30_det1000,30ep+max_det1000; R 0.369->0.384 我的预测0.43失败; 同epoch10对比与max_det=300几乎无差异; 结论:max_det与训练长度均非主要瓶颈; 显存峰值5.01G仍溢出; 耗时95分钟
+2026-12-06,val_probe,yolov8n-obb,DOTAv1,640,2,-,-,0.3915,0.2070,-,runs/val_probe,仅推理不训练; NMS iou0.5/0.7/TTA -> mAP50 0.3896/0.3915/0.3915 全部无变化(TTA对OBB似乎未生效); 结论:后处理与推理设置均非瓶颈; 关键发现 原图中位数2000x1800 最大13383x4287 却被压到640 缩放3~21倍 疑为真因
+2026-12-06,calib_whole,yolov8n-obb,DOTAv1原图,640,4,30,0,0.4539,0.3063,-,runs/slide_eval,仅推理不训练; 本脚本整图口径基线; 比官方val 0.3915高0.062 因predict走multi_label=False 每图1000额度不浪费在重复类框上; max_det3000复测0.4568 证明截断不是原因
+2026-12-06,tiles2_slide,yolov8n-obb,DOTAv1原图,640,4,2,0,0.6964,0.5064,helicopter 0.344,runs/slide_eval,切片模型滑窗推理+拼接去重; 同口径对比整图0.4539->0.6964(+0.24); 预注册预判被验证: 必救组+0.43>该涨组+0.25>难涨组+0.13; bridge 0.146->0.532; conf0.001虚警16:1但conf0.25时114框对80GT
+2026-12-06,tiles2,yolov8n-obb,dota_tiles瓦片,640,4,2,0,0.6959,0.3708,-,runs/tiles2,瓦片val口径 不可与baseline直接比; 保留标注62615 vs 原图28853(重复2.17倍) 且iof<0.3难样本被丢弃 天然偏高; 显存1.11G(原图5.01G溢出) 26分钟/epoch 共48分钟
+2026-12-07,tiles20,yolov8n-obb,dota_tiles瓦片,640,4,18,0,0.7346,0.4272,-,runs/tiles20,计划20ep被Windows Update凌晨3:49重启中断于第19轮48%; best=ep17; 第15轮后平台; 瓦片口径不可与baseline直接比; 每轮约26min
+2026-12-07,tiles20_slide,yolov8n-obb,DOTAv1原图,640,4,18,0,0.7286,0.5433,soccer ball field 0.489,runs/slide_eval,滑窗+拼接同口径; 0.4539->0.7286(+0.2747 相对+60.5%); 对比2ep滑窗0.6964 长训练仅+0.032; 提升集中于小目标 roundabout+0.555 storage tank+0.545 bridge+0.418 tennis仅+0.037
+2026-12-07,tiles20_merge30,yolov8n-obb,DOTAv1原图,640,4,18,0,0.7405,0.5475,soccer ball field 0.536,runs/slide_eval,跨窗口去重阈值0.3(比默认0.5更严); 预测框386804->312526(-19.2%) 而P 0.714->0.7415 mAP50 +0.0119; 同类重复框归零; 超参在val上选定 报此数须注明
+2026-12-07,tiles20_merge70,yolov8n-obb,DOTAv1原图,640,4,18,0,0.7139,0.5381,soccer ball field 0.515,runs/slide_eval,反方向对照 阈值0.7=放松去重; 预测518103(+34%) P跌至0.6907 mAP-0.0266; 证明0.3不是挑出来的 三档单调
+2026-12-07,fp_breakdown,yolov8n-obb,DOTAv1原图,640,4,18,0,-,-,-,runs/fp_breakdown,只推理不训练; 12张抽样 conf0.001时FP 3335个中孤立虚警75.1% cross_cls 21.8% 巨框3.2% 同类重复0%; conf0.25时FP仅226个 孤立占97.8% 可修伪影仅2.2%; 结论:后处理已到顶 剩余虚警是模型层问题
+2026-12-09,cloud_n,yolov8n-obb,DOTAv1原图,640,16,18,0,0.7480,0.5558,soccer ball field 0.537,runs/cloud_n,云端3090复现; 与本地n(batch4)同脚本同参数 只差机器与batch 得0.7480 差+0.0075 证明环境与流程一致; 瓦片口径终值0.741 不可与原图口径并比
+2026-12-09,cloud_s,yolov8s-obb,DOTAv1原图,640,16,18,0,0.7505,0.5721,soccer ball field 0.550,runs/cloud_s,与cloud_n完全同条件(batch16/18ep/seed0/max-det300); mAP50仅+0.0025视为平手 但mAP50-95+0.0163 P+0.0220 检出框-31.7%; 逐类3涨3跌(涨:helicopter+0.087 ground track+0.039 basketball+0.023; 跌:roundabout-0.035 swimming pool-0.026 large vehicle-0.022); 结论:s收益在框质量而非检出量 容量已非瓶颈; 样本<200的类(helicopter 73等)涨跌不可单独引用
